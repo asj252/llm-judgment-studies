@@ -9,3 +9,7 @@ Seal of the prompts, program and analysis: `c1ecee0c99d2d3f3b95d4b7f648653b014c8
 **Launch check changed before any request in this follow-up was sent.** The follow-up now starts based on free GPU memory alone; GPU utilization and other compute activity are still recorded but no longer delay the start. The prompts, grouping, and analysis are unchanged (new package SHA-256: `fd3b4fe7369acd625f4cb76e7cc52922c454595257ddbe47a44753be80196259`).
 
 Added 2026-12-28, 23:24 UTC+8, before any follow-up question was sent. Current seal: `fd3b4fe7369acd625f4cb76e7cc52922c454595257ddbe47a44753be80196259` ([list](seals/T317-r4.SHA256SUMS)).
+
+**Connection fix before any request in this follow-up was sent.** We corrected only how the runner connects to the local inference engine; no request had been sent at that point. The prompts, grouping, and analysis are unchanged (new package SHA-256: `52905b85751769f8f9c13350da809e159c50913d8b9d464fc9a7ecc1e5f93801`).
+
+Added 2026-12-29, 00:49 UTC+8, before any follow-up question was sent. Current seal: `52905b85751769f8f9c13350da809e159c50913d8b9d464fc9a7ecc1e5f93801` ([list](seals/T317-r5.SHA256SUMS)).

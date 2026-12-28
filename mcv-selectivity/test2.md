@@ -76,4 +76,21 @@ Before this seal was added, the rented GPU was used only for speed tests with ne
 
 Each question is sent at most once. If a machine is lost, answers that cannot be recovered are counted as missing and are not requested again.
 
+**Change of the collection program (added 2026-12-28, 20:41 UTC+8, before the changed version was used).** The new seal is `11b5fda95917448ce36354936bf2262880698779c4e6ac26cb858a4f54373420` ([list](seals/T315.SHA256SUMS)).
+
+*Why.* The first program could run only one machine at a time. The new one can run up to three at once in the formal stages, so that collection can finish in the time available. It recognizes each machine from the browser tab that started it. A second reason came up during collection: two machines disappeared while they were answering questions. The first disappeared on 2026-12-28 at 18:01, and 12 Part C training choices from `ministral-3-8b-instruct-2512` were lost. The second disappeared the same day at 19:26, and 12 Part C training choices from `qwen3-8b` were lost.
+
+*Likely cause and change.* Both machines disappeared 51 to 53 minutes after their notebook was started. We had not asked for either of them to be shut down. In the first program, the notebook cell ended within seconds and the work continued in the background. We think the provider treated the notebook as idle and removed the machine, but we could not confirm this. In the new program, the cell keeps running until the machine's own control program ends. This does not change what is sent to the models.
+
+*What stays the same.* The questions, their order within each list, the random seeds, the models, the settings, the pass rules and the analysis are unchanged. No question that was already sent is sent again, and no lost question is replaced.
+
+*Two decisions, made on 2026-12-28 at 18:42 (UTC+8), after the first loss and before the second.* At that time nobody had looked at any Test 2 answer. A program had only counted how many of the first 12 and first 24 training choices of a run were a single letter A or B, without showing which letter. No formal question had been sent. Both decisions depend only on cost and on the number of lost answers, not on what the answers say.
+
+1. **Formal Part B questions are sent in batches of at most 24.** With smaller batches, the waiting time between batches would have used too much of the budget to start formal Part C. Before each batch, the program assumes that this batch and all batches still in progress are lost. If that could bring Part B below the minimum number of problems stated above, the batch is not sent.
+2. **Near its limits, Part C continues one question at a time.** The limits are at least 405 held-out backgrounds for each model, at least 45 of the 48 training backgrounds in each half for each model, and at least 45 check backgrounds shared by both models. A batch is shortened if losing it, together with everything still in progress, could break a limit. If even one question could break a limit, but the answers already lost have not, the program waits until all batches in progress have returned and then sends a single question. If a loss does break a limit, sending of Part C stops for good and Part C is reported as **not measured**. This applies to the training choices not yet sent, the formal Direct and MCV questions, and the held-out choices. The training limits were added to the collection program after the first loss described above.
+
+Formal Part C is not started unless the remaining budget is estimated to cover all of it, including the held-out choices.
+
+*Stage reached.* When this note was added, the first program had sent 1,780 of 3,072 Part C training choices and 0 of 384 Part B pilot questions. 24 of these were lost. No formal question of Part B and no later question of Part C had been sent. Apart from the format counts described above, no pilot or training answer had been read by anyone.
+
 Where this summary and the sealed files differ, the sealed files take precedence, except for the 1-point rule in the Part A supplement, which exists only in this record. The question lists, item banks and answers are not included yet; they can be checked against these hashes when released.

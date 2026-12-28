@@ -57,3 +57,7 @@ Each package seal is the SHA-256 of the package's `SHA256SUMS` file, which lists
 
 Where this summary and the sealed files differ, the sealed files take precedence. The files themselves, the item bank and the answers are not included yet; they can be checked against these hashes when released.
 
+
+## Additions
+
+- [Can one MCV answer be reproduced?](consistency.md): an additional frozen rule that uses the same answers.

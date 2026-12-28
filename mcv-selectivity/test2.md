@@ -70,6 +70,10 @@ Each package seal is the SHA-256 of the package's `SHA256SUMS` file.
 | Part C backgrounds, final selection | `fdad0f11c08363b8e8ab2d3c256b9d8a57527902aaed6bca214ccff735434f8d` |
 | Part C review: which backgrounds were kept and replaced | `a90ffb72fec4f401d879537525e8e11bdc4a51386c643982585ec02cc717e922` |
 
-The SHA-256 of each question list is given in the first package list. The seal of the collection program will be added here before the first question is sent.
+The SHA-256 of each question list is given in the first package list. **Collection program (added 2026-12-28, 16:01 UTC+8, before the first Test 2 question was sent).** The seal of the collection program is `2fd38397dbd5f039524d6ef36d82e8b695227811dcbbbefd8e4fef4b7f744d0e` ([list](seals/T294.SHA256SUMS)). Any later change to this program will be listed here, with its new seal, before the changed version is used.
+
+Before this seal was added, the rented GPU was used only for speed tests with neutral chat prompts about everyday topics, such as tending a window garden. On 2026-12-28 the test notebook was started four times. Two runs finished, one per model, with 144 chat prompts each. The other two sent no prompt: one was given the wrong GPU type, and one stopped while waiting for its start signal. A fifth attempt failed before the notebook was started. These tests set the number of parallel requests (12). They contained no Test 2 question, and their replies are not part of any analysis.
+
+Each question is sent at most once. If a machine is lost, answers that cannot be recovered are counted as missing and are not requested again.
 
 Where this summary and the sealed files differ, the sealed files take precedence, except for the 1-point rule in the Part A supplement, which exists only in this record. The question lists, item banks and answers are not included yet; they can be checked against these hashes when released.

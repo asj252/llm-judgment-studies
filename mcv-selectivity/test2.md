@@ -93,4 +93,6 @@ Formal Part C is not started unless the remaining budget is estimated to cover a
 
 *Stage reached.* When this note was added, the first program had sent 1,780 of 3,072 Part C training choices and 0 of 384 Part B pilot questions. 24 of these were lost. No formal question of Part B and no later question of Part C had been sent. Apart from the format counts described above, no pilot or training answer had been read by anyone.
 
+**Second change of the collection program (added 2026-12-28, 21:39 UTC+8, before the changed version was used).** The seal changed once more, to `28e38ec57eaea65e1d9e6f9e154a83248ae13884b55a4463e078bdb89990bbfa` ([list](seals/T320.SHA256SUMS)). The only change to the program is one wait condition in the step that operates the web page: it now waits for the L4 option to be present in the page, not for it to be visible. The previous version was started twice, stopped while operating the web page both times, and never sent a question. The questions, the rules and the analysis are unchanged.
+
 Where this summary and the sealed files differ, the sealed files take precedence, except for the 1-point rule in the Part A supplement, which exists only in this record. The question lists, item banks and answers are not included yet; they can be checked against these hashes when released.

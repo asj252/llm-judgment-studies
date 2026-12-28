@@ -61,3 +61,4 @@ Where this summary and the sealed files differ, the sealed files take precedence
 ## Additions
 
 - [Can one MCV answer be reproduced?](consistency.md): an additional frozen rule that uses the same answers.
+- [Test 2](test2.md): reproducibility on questions with correct answers, and prediction of later choices. Frozen before any Test 2 question was sent.
